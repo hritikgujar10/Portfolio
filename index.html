@@ -464,6 +464,65 @@
   .site-foot { padding: 0 0 36px; text-align: center; color: var(--muted); font-size: .82rem; }
   .tm-note { display: block; margin: 8px auto 0; max-width: 92%; font-size: .7rem; color: rgba(255,255,255,.35); }
 
+  /* ---------- Key stats: 3D tilt cards ---------- */
+  .key-stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-top: 40px; padding-bottom: 40px; perspective: 900px; }
+  .stat3d { padding: 26px 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(16px) saturate(130%); -webkit-backdrop-filter: blur(16px) saturate(130%);
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s; will-change: transform; }
+  .stat3d:hover { border-color: rgba(138,180,255,.4); }
+  .stat3d > b { display: block; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; transform: translateZ(30px);
+    background: var(--cosmic); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat3d > span { display: block; margin-top: 8px; color: var(--soft); font-size: .9rem; transform: translateZ(18px); }
+
+  /* ---------- Village page: tilted phone with a generic feed ---------- */
+  .vphone-stage { position: relative; height: 470px; display: grid; place-items: center; perspective: 1200px; }
+  .vphone { width: 230px; padding: 9px; border-radius: 34px; background: linear-gradient(160deg, #262a3a, #0a0b12); border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 50px 90px -30px rgba(138,180,255,.3), 0 0 0 1px #000; transform: rotateY(-22deg) rotateX(10deg) rotateZ(2deg); transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.8,.2,1); animation: vphone-float 6s ease-in-out infinite; }
+  @keyframes vphone-float { 50% { translate: 0 -10px; } }
+  .vphone-screen { border-radius: 26px; overflow: hidden; background: #0e1222; padding: 14px 12px 16px; }
+  .vf-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: .72rem; }
+  .vf-head b { display: block; font-size: .8rem; } .vf-head span { color: var(--muted); }
+  .vf-avatar { width: 34px; height: 34px; flex: none; border-radius: 50%; background: conic-gradient(#8ab4ff, #b794ff, #f0abfc, #8ab4ff); box-shadow: inset 0 0 0 3px #0e1222; }
+  .vf-post + .vf-post { margin-top: 12px; }
+  .vf-media { position: relative; aspect-ratio: 4 / 3.4; border-radius: 12px; display: grid; place-items: center; }
+  .vf-a { background: linear-gradient(160deg, #2f5d4a, #1b3a63 60%, #e0a35a); }
+  .vf-b { aspect-ratio: 16 / 9; background: linear-gradient(150deg, #6b4c9a, #1d3c6e 55%, #2b7a8a); }
+  .vf-play { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.88); position: relative; }
+  .vf-play::after { content: ''; position: absolute; left: 13px; top: 10px; border-left: 11px solid #0e1222; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+  .vf-line { height: 7px; border-radius: 4px; background: rgba(255,255,255,.18); margin-top: 7px; }
+  .vf-line.w80 { width: 80%; } .vf-line.w55 { width: 55%; } .vf-line.w70 { width: 70%; }
+  .vcounter { position: absolute; right: 6%; top: 18%; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--line-strong); background: var(--panel); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 24px 50px -20px rgba(0,0,0,.9); transform: rotateY(-14deg) translateZ(60px); animation: badge-float 5s ease-in-out infinite; }
+  .vcounter b { display: block; font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; background: var(--cosmic); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .vcounter span { font-size: .78rem; color: var(--soft); }
+  @keyframes badge-float { 50% { translate: 0 -8px; } }
+
+  /* ---------- Amul: floating "20+ retailers" badge over the store scene ---------- */
+  .float-badge { position: absolute; left: 4%; top: 8%; z-index: 3; display: flex; align-items: baseline; gap: 8px; padding: 10px 16px; border-radius: 14px;
+    border: 1px solid rgba(183,148,255,.45); background: var(--panel); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 20px 40px -20px rgba(0,0,0,.8), 0 0 24px rgba(160,150,255,.25);
+    transform: perspective(600px) rotateY(16deg) rotateX(6deg); animation: badge-float 4.5s ease-in-out infinite; }
+  .float-badge b { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; background: var(--cosmic); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .float-badge span { font-size: .85rem; color: var(--soft); }
+
+  /* ---------- Wish.com: rotating plain cap + floating description cards ---------- */
+  .cap-scene { position: relative; height: 340px; margin-top: 18px; perspective: 900px; }
+  #cap-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  .cap-scene.live #cap-canvas { display: block; }
+  .cap-scene.live .cap-static { display: none; }
+  .cap-static { position: absolute; left: 50%; top: 50%; width: 62%; max-width: 300px; transform: translate(-50%, -50%); }
+  .desc-card { position: absolute; z-index: 2; width: 150px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--panel);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 18px 36px -18px rgba(0,0,0,.9); font-size: .72rem; animation: badge-float 5s ease-in-out infinite; }
+  .desc-card b { display: block; margin-bottom: 6px; color: var(--text); font-size: .74rem; }
+  .desc-card i { display: block; height: 5px; border-radius: 3px; background: rgba(255,255,255,.16); margin-top: 5px; }
+  .desc-card i.w90 { width: 90%; } .desc-card i.w80 { width: 80%; } .desc-card i.w70 { width: 70%; } .desc-card i.w60 { width: 60%; } .desc-card i.w50 { width: 50%; }
+  .dc1 { left: 2%; top: 8%; transform: rotateY(18deg) translateZ(40px); }
+  .dc2 { right: 2%; top: 28%; transform: rotateY(-18deg) translateZ(50px); animation-delay: -1.6s; }
+  .dc3 { left: 12%; bottom: 6%; transform: rotateY(12deg) translateZ(30px); animation-delay: -3.2s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vphone, .vcounter, .float-badge, .desc-card { animation: none; }
+    .stat3d { transition: none; }
+  }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 1440px) { .funnel-nav .label { display: none; } .funnel-nav { right: 14px; } }
   @media (max-width: 1180px) { .mini-nav a { padding: 7px 10px; } }
@@ -474,6 +533,7 @@
     .gs-details .span2 { grid-column: auto; }
     .case { min-height: 0; padding: 120px 0; }
     .more-grid { grid-template-columns: 1fr 1fr; }
+    .key-stats { grid-template-columns: 1fr 1fr; }
     .extra-anchor { display: none; }
     .project { margin-bottom: 100px; gap: 30px; }
   }
@@ -503,6 +563,13 @@
       .stage-intro { min-height: 90vh; }
     .window, .flip .window { transform: none; }
     .more-grid { grid-template-columns: 1fr; }
+    .key-stats { gap: 10px; padding-top: 24px; }
+    .stat3d { padding: 18px 16px; }
+    .vphone-stage { height: 420px; }
+    .vphone { width: 200px; transform: rotateY(-14deg) rotateX(8deg); }
+    .vcounter { right: 0; top: auto; bottom: 16%; }
+    .cap-scene { height: 280px; }
+    .desc-card { width: 128px; }
     .modal { padding: 0; }
     .modal-panel { border-radius: 0; min-height: 100%; }
     .modal-body { padding: 28px 20px 40px; }
@@ -599,6 +666,14 @@
   <div class="scroll-cue intro"><span>Scroll to launch into the funnel</span><i></i></div>
 </section>
 
+<!-- Key stats: 3D tilt cards (tilt follows the mouse on desktop) -->
+<div class="key-stats container" aria-label="Key stats">
+  <div class="stat3d reveal" data-tilt><b>3+</b><span>Years in digital marketing</span></div>
+  <div class="stat3d reveal" data-tilt><b>20+</b><span>Retailers coordinated at Amul</span></div>
+  <div class="stat3d reveal" data-tilt><b>8</b><span>Websites designed and built</span></div>
+  <div class="stat3d reveal" data-tilt><b><span class="count" data-to="18.3" data-suffix="K">18.3K</span></b><span>Followers on my village's community page</span></div>
+</div>
+
 <!-- ============ 2. AWARENESS ============ -->
 <p class="simple-section-title container">Awareness · Social &amp; Brand</p>
 <section class="stage-intro" id="awareness" data-z="-16" data-stage="awareness" data-nav-group="awareness">
@@ -673,6 +748,35 @@
   </div>
 </section>
 
+<!-- Village community social media page (volunteer) -->
+<section class="case" id="village" data-stage="awareness" data-nav-group="awareness">
+  <div class="container case-grid">
+    <article class="panel reveal" data-tilt>
+      <div class="tagline"><span class="pill">Volunteer</span>Social media · 2022 – Present</div>
+      <h2>Village Community <span class="serif">Social Media</span> Page</h2>
+      <p class="one-liner">With a 3-person team, I edit short videos, add captions, and post updates for my village's official social media page, which has grown to 18.3K followers.</p>
+      <dl class="meta">
+        <div><dt>Team</dt><dd>3-person team</dd></div>
+        <div><dt>Timeline</dt><dd>2022 – Present</dd></div>
+      </dl>
+      <div class="chips"><span class="chip">Short-form video</span><span class="chip">Captions</span><span class="chip">Community updates</span></div>
+    </article>
+    <div class="visual">
+      <div class="vphone-stage" id="vphone-stage" aria-hidden="true">
+        <div class="vphone" id="vphone">
+          <div class="vphone-screen">
+            <div class="vf-head"><i class="vf-avatar"></i><div><b>Community page</b><span>Village updates</span></div></div>
+            <div class="vf-post"><div class="vf-media vf-a"><i class="vf-play"></i></div><p class="vf-line w80"></p><p class="vf-line w55"></p></div>
+            <div class="vf-post"><div class="vf-media vf-b"><i class="vf-play"></i></div><p class="vf-line w70"></p></div>
+          </div>
+        </div>
+        <div class="vcounter"><b class="count" data-to="18.3" data-suffix="K">18.3K</b><span>followers</span></div>
+      </div>
+      <p class="visual-note">Illustrative feed: generic posts, no real photos or logos.</p>
+    </div>
+  </div>
+</section>
+
 <!-- B) Amul -->
 <section class="case" id="amul" data-z="-74" data-stage="awareness" data-nav-group="awareness">
   <div class="container case-grid">
@@ -699,6 +803,7 @@
       <div class="iso-room amul-room" id="amul-room" aria-hidden="true">
         <div class="iso-tilt" id="amul-tilt"><div class="iso-stage"><div class="iso-spin" id="amul-spin"></div></div></div>
         <div class="iso-ticket"><i></i><div><b>Weekly report</b><span>Sales · promotions · surveys</span></div></div>
+        <div class="float-badge"><b>20+</b><span>retailers</span></div>
       </div>
       <p class="visual-note">Illustrative store: each step lights up as you read it. Plain packs, no logos.</p>
     </div>
@@ -734,6 +839,7 @@
         <li>Researched keywords and competitors in SEMrush to identify better-performing search terms</li>
         <li>Optimized campaigns through negative keywords, ad copy testing, and bid adjustments, improving CTR and lowering CPC</li>
         <li>Tracked performance in Google Analytics and built Figma dashboards for clear team reporting</li>
+        <li>Wrote and reviewed product descriptions for a high volume of products. Trained on New Era Cap's product line and MLB, NFL, and NBA licensing rules, and wrote New Era cap product descriptions with the highest accuracy on my team</li>
       </ul>
       <div class="chips"><span class="chip">PPC</span><span class="chip">SEO</span><span class="chip">Analytics</span></div>
     </article>
@@ -743,6 +849,21 @@
         <div class="iso-ticket"><i></i><div><b>Ad moved to the top</b><span>Better terms, less wasted spend</span></div></div>
       </div>
       <p class="visual-note">Illustrative: better search terms lift the ad to the top, negative keywords drop away, CTR rises and CPC falls.</p>
+      <!-- Plain, unbranded cap with floating product-description cards (WebGL on desktop, static drawing elsewhere) -->
+      <div class="cap-scene" id="cap-scene" aria-hidden="true">
+        <canvas id="cap-canvas"></canvas>
+        <svg class="cap-static" viewBox="0 0 240 160">
+          <ellipse cx="120" cy="128" rx="92" ry="10" fill="rgba(0,0,0,.35)"/>
+          <path d="M44 104c0-46 34-78 76-78s76 32 76 78z" fill="#2f4384"/>
+          <path d="M120 26v78M84 33c-8 22-10 46-8 71M156 33c8 22 10 46 8 71" stroke="#4a5fa6" stroke-width="2" fill="none"/>
+          <circle cx="120" cy="26" r="5" fill="#8ab4ff"/>
+          <path d="M40 104c40-8 120-8 160 0 10 4 24 12 18 18-26-6-170-6-196 0-6-6 8-14 18-18z" fill="#24366e"/>
+        </svg>
+        <div class="desc-card dc1"><b>Product title</b><i class="w90"></i><i class="w60"></i></div>
+        <div class="desc-card dc2"><b>Fit &amp; materials</b><i class="w80"></i><i class="w50"></i></div>
+        <div class="desc-card dc3"><b>Licensing check ✓</b><i class="w70"></i></div>
+      </div>
+      <p class="visual-note">Illustrative: a plain cap with the kind of product-description details I wrote. No logos or team marks.</p>
     </div>
   </div>
 </section>
@@ -1035,6 +1156,7 @@
           <li>Maintained and updated the company website, adding new pages, product details, pricing, and offers.</li>
           <li>Wrote and sent email campaigns and newsletters in HubSpot, building contact lists and testing every email before launch.</li>
           <li>Created social media posts and promotional banners in Photoshop and Canva.</li>
+          <li>Managed inventory, orders, and returns with warehouse and delivery partners.</li>
           <li>Worked with the HR team to plan and set up company events.</li>
           <li>Coordinated with warehouse and delivery partners and built weekly Excel reports for managers.</li>
         </ul>
@@ -1045,9 +1167,9 @@
         <div class="tl-org">Accenture · Airoli, Navi Mumbai, India</div>
         <div class="tl-client">Client: Wish.com</div>
         <ul class="dash tl-points">
-          <li>Ran Google Ads search campaigns for the footwear category, testing ad copy, adding negative keywords, and adjusting bids.</li>
+          <li>Supported Google Ads search campaigns for the footwear category, testing ad copy, adding negative keywords, and adjusting bids.</li>
           <li>Researched keywords and competitors in SEMrush to support SEO.</li>
-          <li>Wrote and reviewed product descriptions and listings for a high daily volume of products.</li>
+          <li>Wrote and reviewed product descriptions for a high volume of products. Trained on New Era Cap's product line and MLB, NFL, and NBA licensing rules, and wrote New Era cap product descriptions with the highest accuracy on my team.</li>
           <li>Prepared weekly performance reports from Google Analytics.</li>
         </ul>
         <a class="tl-go" href="#wish">See the case study →</a>
@@ -1608,6 +1730,108 @@
     document.querySelectorAll('.tl-item').forEach(function (it) { it.classList.add('lit'); });
     amulRoom.classList.add('s1', 's2', 's3');
   }
+
+  /* =================== 3D tilt on cards (desktop mouse only) =================== */
+  if (finePointer && !reduceMotion && !SIMPLE) {
+    document.querySelectorAll('[data-tilt], .mini').forEach(function (el) {
+      var max = el.classList.contains('panel') ? 3 : 8; // big panels tilt less
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'perspective(900px) rotateX(' + (-y * max).toFixed(2) + 'deg) rotateY(' + (x * max).toFixed(2) + 'deg) translateY(-4px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+    // The village phone leans toward the mouse
+    var vStage = document.getElementById('vphone-stage'), vPhone = document.getElementById('vphone');
+    vStage.addEventListener('pointermove', function (e) {
+      var r = vStage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      vPhone.style.transform = 'rotateY(' + (-22 + x * 18).toFixed(1) + 'deg) rotateX(' + (10 - y * 12).toFixed(1) + 'deg) rotateZ(2deg)';
+    });
+    vStage.addEventListener('pointerleave', function () { vPhone.style.transform = ''; });
+  }
+
+  /* =================== Count-up numbers (18.3K followers) =================== */
+  // The final value is already in the HTML, so simple view, reduced motion and no-JS show it as is
+  if (!reduceMotion && !SIMPLE && 'IntersectionObserver' in window) {
+    var countObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        countObs.unobserve(en.target);
+        var el = en.target, to = parseFloat(el.dataset.to), suffix = el.dataset.suffix || '', dec = (el.dataset.to.split('.')[1] || '').length, t0 = null;
+        (function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / 1600), eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (to * eased).toFixed(dec) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.count').forEach(function (el) { countObs.observe(el); });
+  }
+
+  /* =================== Wish.com: rotating plain cap (WebGL) =================== */
+  // Desktop 3D mode only, built when the section comes near and paused when off screen.
+  // Everywhere else the static SVG cap stays in place.
+  (function capScene() {
+    var host = document.getElementById('cap-scene');
+    if (!host || MODE !== '3d' || reduceMotion || !('IntersectionObserver' in window)) return;
+    var visible = false, built = false;
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (visible && !built) { built = true; waitForThree(0); }
+    }, { rootMargin: '300px' }).observe(host);
+    function waitForThree(n) {
+      if (window.THREE) return build(window.THREE);
+      if (n < 60) setTimeout(function () { waitForThree(n + 1); }, 200); // three.js is loaded below for the background
+    }
+    function build(T) {
+      var canvas = document.getElementById('cap-canvas');
+      var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      var scene = new T.Scene(), cam = new T.PerspectiveCamera(34, 1, 0.1, 50);
+      cam.position.set(0, 1.5, 5.4); cam.lookAt(0, 0.35, 0);
+      scene.add(new T.HemisphereLight(0xd8e4ff, 0x1a1030, 0.95));
+      var key = new T.DirectionalLight(0xffffff, 0.9); key.position.set(3, 4, 5); scene.add(key);
+      var rim = new T.DirectionalLight(0xb794ff, 0.7); rim.position.set(-4, 2, -3); scene.add(rim);
+
+      var cap = new T.Group(); cap.rotation.x = 0.12; cap.position.y = -0.15; scene.add(cap);
+      // Crown: a squashed half-sphere with six panel seams and a top button
+      var crown = new T.Mesh(new T.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), new T.MeshStandardMaterial({ color: 0x2f4384, roughness: 0.85 }));
+      crown.scale.set(1, 0.82, 1.08); cap.add(crown);
+      var seamMat = new T.LineBasicMaterial({ color: 0x6276bf });
+      for (var k = 0; k < 6; k++) {
+        var pts = [], a = k * Math.PI / 3;
+        for (var s = 0; s <= 24; s++) {
+          var th = s / 24 * Math.PI / 2;
+          pts.push(new T.Vector3(Math.sin(th) * Math.cos(a) * 1.006, Math.cos(th) * 0.82 * 1.006, Math.sin(th) * Math.sin(a) * 1.08 * 1.006));
+        }
+        cap.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), seamMat));
+      }
+      var button = new T.Mesh(new T.SphereGeometry(0.075, 16, 12), new T.MeshStandardMaterial({ color: 0x8ab4ff, roughness: 0.5 }));
+      button.position.y = 0.83; cap.add(button);
+      // Visor: a crescent following the front of the crown, extruded thin and tipped slightly down
+      var shape = new T.Shape();
+      shape.moveTo(-1.0, 0); shape.quadraticCurveTo(0, 3.3, 1.0, 0); shape.quadraticCurveTo(0, 1.8, -1.0, 0); // inner edge tucks inside the crown
+      var visor = new T.Mesh(new T.ExtrudeGeometry(shape, { depth: 0.035, bevelEnabled: false, curveSegments: 32 }),
+        new T.MeshStandardMaterial({ color: 0x24366e, roughness: 0.8, side: T.DoubleSide }));
+      visor.rotation.x = Math.PI / 2 + 0.07; visor.position.y = 0.04; cap.add(visor);
+      // Close the underside with a dark inner band so the open crown never shows the background
+      var band = new T.Mesh(new T.CircleGeometry(1, 48), new T.MeshStandardMaterial({ color: 0x141c3a, roughness: 1, side: T.DoubleSide }));
+      band.rotation.x = -Math.PI / 2; band.scale.set(1, 1.08, 1); band.position.y = 0.005; cap.add(band);
+
+      function size() { var w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+      size(); window.addEventListener('resize', size);
+      host.classList.add('live');
+      var last = performance.now();
+      (function loop(now) {
+        requestAnimationFrame(loop);
+        var dt = Math.min(0.05, (now - last) / 1000); last = now;
+        if (!visible || document.hidden) return;
+        cap.rotation.y += dt * 0.5;
+        renderer.render(scene, cam);
+      })(last);
+    }
+  })();
 
   if (SIMPLE) return;
 
