@@ -72,9 +72,23 @@
   .dash li::before { content: ''; position: absolute; left: 0; top: .72em; width: 11px; height: 2px; background: var(--accent); }
   .dash b { color: var(--text); font-weight: 600; }
   .case .chips { margin-bottom: 20px; }
+  /* Village page slide: generic phone feed + follower count */
+  .vill { display: grid; grid-template-columns: 290px 1fr; gap: 28px; align-items: center; }
+  .vfeed { padding: 14px 12px 16px; }
+  .vfeed .vf-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: #f2f2f0; }
+  .vfeed .vf-head i { width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(#8ab4ff, #b794ff, #f0abfc, #8ab4ff); box-shadow: inset 0 0 0 3px #0e1222; }
+  .vfeed .vf-head b { display: block; font-size: 14px; } .vfeed .vf-head span { font-size: 11px; color: var(--muted); }
+  .vf-media { position: relative; border-radius: 12px; display: grid; place-items: center; aspect-ratio: 4 / 3.4; background: linear-gradient(160deg, #2f5d4a, #1b3a63 60%, #e0a35a); }
+  .vf-media.b { aspect-ratio: 16 / 9; margin-top: 12px; background: linear-gradient(150deg, #6b4c9a, #1d3c6e 55%, #2b7a8a); }
+  .vf-media::after { content: ""; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.88); }
+  .vf-media::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 50%; margin: -8px 0 0 -5px; border-left: 13px solid #0e1222; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+  .vf-line { height: 8px; border-radius: 4px; background: rgba(255,255,255,.18); margin-top: 8px; }
   /* Tighter spacing for case slides with four bullets (same type sizes) */
   .case.dense .lead { margin-bottom: 16px; } .case.dense .meta { padding: 14px 0; margin-bottom: 16px; }
   .case.dense .dash { gap: 8px; margin-bottom: 18px; } .case.dense .chips { margin-bottom: 0; }
+  /* Densest variant (Wish.com slide with a long fourth bullet): tighter lines and gaps, same type sizes */
+  .case.denser h1 { margin-bottom: 10px; } .case.denser .lead { margin-bottom: 12px; line-height: 1.35; } .case.denser .meta { padding: 10px 0; margin-bottom: 12px; }
+  .case.denser .dash { gap: 6px; margin-bottom: 14px; } .case.denser .dash li { line-height: 1.36; } .case.denser .tagline { margin-bottom: 12px; }
   .brand { display: inline-flex; align-items: center; height: 34px; padding: 6px 12px; border-radius: 8px; background: #fff; } .brand img { height: 100%; }
 
   .browser { border-radius: 16px; overflow: hidden; border: 1px solid rgba(148,170,255,.22); background: #0c1024; box-shadow: 0 30px 70px -30px rgba(0,0,0,.9); }
@@ -212,8 +226,8 @@
   <h2>Where I've done marketing <span class="serif">that matters.</span></h2>
   <div class="xp">
     <div class="xp-row"><div class="when">Jul 2026 – Present<small>Nonprofit</small></div><div><h3>UI/UX Design Intern (Volunteer)</h3><div class="org">Community Dreams Foundation · Remote, USA</div></div><p>Help the design team each week with UI/UX tasks, such as screen updates and design feedback in Figma.</p></div>
-    <div class="xp-row"><div class="when">Feb 2023 – Jul 2024<small>Healthcare · E-commerce</small></div><div><h3>E-commerce Specialist</h3><div class="org">Swasthya Lifescience · Thane, India</div></div><p>Maintained and updated the company website, wrote and sent email campaigns in HubSpot, and built weekly Excel reports for managers.</p></div>
-    <div class="xp-row"><div class="when">Dec 2021 – Jan 2023<small>Paid search</small></div><div><h3>Content &amp; Brand Specialist</h3><div class="org">Accenture · Airoli, Navi Mumbai, India</div><div class="client">Client: Wish.com</div></div><p>Supported Google Ads search campaigns for the footwear category, testing ad copy, adding negative keywords, and adjusting bids.</p></div>
+    <div class="xp-row"><div class="when">Feb 2023 – Jul 2024<small>Healthcare · E-commerce</small></div><div><h3>E-commerce Specialist</h3><div class="org">Swasthya Lifescience · Thane, India</div></div><p>Maintained the company website, ran HubSpot email campaigns, managed inventory, orders, and returns with warehouse and delivery partners, and built weekly Excel reports.</p></div>
+    <div class="xp-row"><div class="when">Dec 2021 – Jan 2023<small>Paid search</small></div><div><h3>Content &amp; Brand Specialist</h3><div class="org">Accenture · Airoli, Navi Mumbai, India</div><div class="client">Client: Wish.com</div></div><p>Supported Google Ads search campaigns for the footwear category. Wrote New Era cap product descriptions with the highest accuracy on my team.</p></div>
     <div class="xp-row"><div class="when">Jun 2020 – Apr 2021<small>FMCG · Field</small></div><div><h3>Marketing Intern</h3><div class="org">Amul India · Mumbai</div></div><p>Coordinated 20+ retailers and distributors, supported in-store promotions, and ran customer and retailer surveys.</p></div>
   </div>
   <div class="edu"><span><b>MS, Digital Marketing</b> · Sacred Heart University, CT · 2026</span><span><b>B.Com</b> · K.V. Pendharkar College (University of Mumbai), Mumbai · 2018 – May 2021</span></div>
@@ -264,6 +278,31 @@
   <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>04</span></div>
 </section>
 
+<!-- Village community page -->
+<section class="slide">
+  <div class="case">
+    <div>
+      <div class="tagline"><span class="pill">Volunteer</span>Social media · 2022 – Present</div>
+      <h1>Village Community <span class="serif">Social Media</span> Page</h1>
+      <p class="lead">With a 3-person team, I edit short videos, add captions, and post updates for my village&#39;s official social media page, which has grown to 18.3K followers.</p>
+      <dl class="meta"><div><dt>Team</dt><dd>3-person team</dd></div><div><dt>Timeline</dt><dd>2022 – Present</dd></div></dl>
+      <div class="chips"><span class="chip">Short-form video</span><span class="chip">Captions</span><span class="chip">Community updates</span></div>
+    </div>
+    <div class="vill">
+      <div class="phone"><div class="phone-screen vfeed" style="background:#0e1222">
+        <div class="vf-head"><i></i><div><b>Community page</b><span>Village updates</span></div></div>
+        <div class="vf-media"></div><div class="vf-line" style="width:80%"></div><div class="vf-line" style="width:55%"></div>
+        <div class="vf-media b"></div><div class="vf-line" style="width:70%"></div>
+      </div></div>
+      <div>
+        <div class="panel"><div class="big">18.3K</div><div class="big-sub">followers on my village&#39;s official social media page</div></div>
+        <p style="font-size:14px;color:var(--muted);margin-top:12px">Illustrative feed: generic posts, no real photos or logos.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>05</span></div>
+</section>
+
 <!-- 05 Amul -->
 <section class="slide">
   <div class="case">
@@ -288,12 +327,12 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>05</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>06</span></div>
 </section>
 
 <!-- 06 Wish -->
 <section class="slide">
-  <div class="case">
+  <div class="case dense denser">
     <div>
       <div class="tagline"><span class="brand"><img src="img/brands/wish.jpg" alt="Wish"></span><span class="pill">Marketing</span>Paid search · 2021–2023</div>
       <h1>Google Ads for <span class="serif">Wish.com</span></h1>
@@ -303,6 +342,7 @@
         <li>Researched keywords and competitors in SEMrush to identify better-performing search terms.</li>
         <li>Optimized campaigns through negative keywords, ad copy testing and bid adjustments, improving CTR and lowering CPC.</li>
         <li>Tracked performance in Google Analytics and built Figma dashboards for clear team reporting.</li>
+        <li>Wrote and reviewed product descriptions for a high volume of products. Trained on New Era Cap&#39;s product line and MLB, NFL, and NBA licensing rules, and wrote New Era cap product descriptions with the highest accuracy on my team.</li>
       </ul>
       <div class="chips"><span class="chip">PPC</span><span class="chip">SEO</span><span class="chip">Analytics</span></div>
     </div>
@@ -321,7 +361,7 @@
       <p style="font-size:14px;color:var(--muted);margin-top:10px">Illustrative example of the approach; direction only, no numbers.</p>
     </div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>06</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>07</span></div>
 </section>
 
 <!-- 07 Swasthya -->
@@ -345,7 +385,7 @@
       <p class="caption-sm">Generic Aadhaar brand creative, a pharmacy chain operated by Swasthya Lifescience</p>
     </div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>07</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>08</span></div>
 </section>
 
 <!-- 08 Bigelow -->
@@ -369,7 +409,7 @@
       <div class="panel"><div class="plabel">The big idea</div><div class="quote">&ldquo;Sips Don&rsquo;t Lie.&rdquo;</div><div class="big-sub">Benefits for the taste-first wellness generation.</div></div>
     </div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>08</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>09</span></div>
 </section>
 
 <section class="slide">
@@ -404,7 +444,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>09</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>10</span></div>
 </section>
 
 <!-- 09 Selected work -->
@@ -417,7 +457,7 @@
     <div class="wcard"><div class="browser"><div class="bar"><i></i><i></i><i></i><span></span></div><img src="img/projects/viva.jpg" alt=""></div><div class="row"><h4>VIVA Physio Clinic</h4><span class="tag client">Client</span></div><p>Healthcare website</p></div>
     <div class="wcard"><div class="browser"><div class="bar"><i></i><i></i><i></i><span></span></div><img src="img/projects/craftfuel.jpg" alt=""></div><div class="row"><h4>Craft Fuel</h4><span class="tag client">Client</span></div><p>D2C e-commerce</p></div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>10</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>11</span></div>
 </section>
 
 <!-- 10 Gujar & Sons site -->
@@ -437,7 +477,7 @@
     </div>
     <div class="browser"><div class="bar"><i></i><i></i><i></i><span>gujar-sons-cashews.vercel.app</span></div><img src="img/projects/gujar-site.jpg" alt=""></div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>11</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>12</span></div>
 </section>
 
 <!-- 11 Craft Fuel -->
@@ -457,7 +497,7 @@
     </div>
     <div class="browser"><div class="bar"><i></i><i></i><i></i><span>craft-fuel.vercel.app</span></div><img src="img/projects/craftfuel.jpg" alt=""></div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>12</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>13</span></div>
 </section>
 
 <!-- 13 Artha -->
@@ -477,7 +517,7 @@
     </div>
     <div class="browser"><div class="bar"><i></i><i></i><i></i><span>artha-finance-woad.vercel.app</span></div><img src="img/projects/artha.jpg" alt=""></div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>13</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>14</span></div>
 </section>
 
 <!-- 14 More projects -->
@@ -489,7 +529,7 @@
     <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span></span></div><img src="img/projects/nimbus.jpg" alt=""></div><h4>Nimbus</h4><div class="sub">Demo · AI SaaS landing page</div><p>Landing page for an AI meeting-notes app, built around a live-transcript phone mockup.</p><a class="link" href="https://nimbus-notes-sigma.vercel.app">nimbus-notes-sigma.vercel.app</a></div>
     <div><div class="browser"><div class="bar"><i></i><i></i><i></i><span></span></div><img src="img/projects/pulse.jpg" alt=""></div><h4>Pulse Studio</h4><div class="sub">Demo · Fitness class booking</div><p>A boutique fitness studio site with a bookable weekly schedule, class filters and pricing.</p><a class="link" href="https://pulse-studio-orpin.vercel.app">pulse-studio-orpin.vercel.app</a></div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>14</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>15</span></div>
 </section>
 
 <!-- 15 Skills & certifications -->
@@ -502,7 +542,7 @@
     <div class="panel"><div class="plabel">Design</div><div class="chips"><span class="chip">Figma</span><span class="chip">Canva</span><span class="chip">Adobe Photoshop</span><span class="chip">Adobe InDesign</span><span class="chip">Adobe Illustrator</span><span class="chip">AI Tools (Claude, ChatGPT)</span><span class="chip">Visual Storytelling</span><span class="chip">UI/UX Design</span></div></div>
     <div class="panel"><div class="plabel">Collaboration</div><div class="chips"><span class="chip">Cross-functional Collaboration</span></div></div>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>15</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>16</span></div>
 </section>
 
 <!-- Certifications -->
@@ -522,7 +562,7 @@
     <a class="cert" href="https://hritik-gujar.vercel.app/certificates/foundations-of-responsible-ai.pdf"><span class="ico">&#9733;</span><div><b>Foundations of Responsible AI</b><span>LinkedIn Learning · Dec 2025</span></div></a>
     <a class="cert" href="https://hritik-gujar.vercel.app/certificates/social-media-marketing-strategy.pdf"><span class="ico">&#9733;</span><div><b>Social Media Marketing: Strategy and Optimization</b><span>LinkedIn Learning · Dec 2025</span></div></a>
   </div>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>16</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>17</span></div>
 </section>
 
 <!-- 16 Contact -->
@@ -539,7 +579,7 @@
     <a href="tel:+14753726308">+1 (475) 372-6308</a>
   </div>
   <p class="tm">Company names and logos are trademarks of their respective owners, used only to identify past roles.</p>
-  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>17</span></div>
+  <div class="foot"><span>Hritik Gujar · Digital Marketer &amp; Designer</span><span>18</span></div>
 </section>
 
 </body>
